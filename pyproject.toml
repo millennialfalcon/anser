@@ -11,6 +11,7 @@ dependencies = [
     "astropy>=8.0.3",
     "astroquery>=0.4.11",
     "duckdb>=2.0.1",
+    "narwhals>=2.29.0",
     "pyarrow>=26.0.1",
     "requests>=2.34.2",
 ]
