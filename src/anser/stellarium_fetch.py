@@ -14,13 +14,13 @@ from pathlib import Path
 
 # The Stellarium release to read. The tag is also part of the cache path, so
 # bumping it downloads the new file instead of reusing the old one.
-stellarium_tag = "v26.3"
-url = f"https://raw.githubusercontent.com/Stellarium/stellarium/{stellarium_tag}/skycultures/modern/index.json"
+STELLARIUM_TAG = "v26.3"
+URL = f"https://raw.githubusercontent.com/Stellarium/stellarium/{STELLARIUM_TAG}/skycultures/modern/index.json"
 # src/anser/stellarium_fetch.py -> parents[2] is the repo root.
-root = Path(__file__).resolve().parents[2]
-path = root / "data" / "cache" / "stellarium" / stellarium_tag / "modern" / "index.json"
+ROOT = Path(__file__).resolve().parents[2]
+PATH = ROOT / "data" / "cache" / "stellarium" / STELLARIUM_TAG / "modern" / "index.json"
 
-def fetch_index(path:Path=path, *, force:bool=False) -> Path:
+def fetch_index(path:Path=PATH, *, force:bool=False) -> Path:
     """Return the path to ``index.json``, downloading it first if it isn't cached.
 
     Args:
@@ -40,7 +40,7 @@ def fetch_index(path:Path=path, *, force:bool=False) -> Path:
     """
     if path.exists() and not force:
         return path 
-    r = requests.get(url, timeout=30)
+    r = requests.get(URL, timeout=30)
     r.raise_for_status() 
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_suffix(".part")

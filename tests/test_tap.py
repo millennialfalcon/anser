@@ -5,11 +5,11 @@ the Heidelberg mirror; it skips unless ANSER_LIVE=1 is set.
 
 The interface these tests assume, in ``anser.tap``:
 
-    url                  default TAP sync endpoint, /sync included (a module constant)
-    cache_dir            default cache folder, under data/cache/
+    URL                  default TAP sync endpoint, /sync included (a module constant)
+    CACHE_DIR            default cache folder, under data/cache/
     TapError             raised when the service refuses a query
-    tap_query(adql, upload=None, *, url=url) -> pa.Table
-    cached_query(adql, upload=None, *, url=url, cache_dir=cache_dir,
+    tap_query(adql, upload=None, *, url=URL) -> pa.Table
+    cached_query(adql, upload=None, *, url=URL, cache_dir=CACHE_DIR,
                  force=False) -> pa.Table
 
 An upload is a pyarrow table. It's sent as a VOTable under the name
@@ -247,10 +247,10 @@ def test_crash_before_rename_leaves_no_cache_file(tmp_path, calls, monkeypatch):
 
 
 def test_default_cache_dir_is_gitignored():
-    rel = tap.cache_dir.relative_to(tap.root) / "example.parquet"
+    rel = tap.CACHE_DIR.relative_to(tap.ROOT) / "example.parquet"
     result = subprocess.run(
         ["git", "check-ignore", "--quiet", "--no-index", str(rel)],
-        cwd=tap.root,
+        cwd=tap.ROOT,
     )
     assert result.returncode == 0, f"{rel} would be committed"
 

@@ -88,9 +88,9 @@ def test_url_points_at_pinned_modern_index(tmp_path, calls):
 
 
 def test_default_path_is_gitignored():
-    rel = stellarium_fetch.path.relative_to(stellarium_fetch.root)
+    rel = stellarium_fetch.PATH.relative_to(stellarium_fetch.ROOT)
     result = subprocess.run(
         ["git", "check-ignore", "--quiet", "--no-index", str(rel)],
-        cwd=stellarium_fetch.root,
+        cwd=stellarium_fetch.ROOT,
     )
     assert result.returncode == 0, f"{rel} would be committed"

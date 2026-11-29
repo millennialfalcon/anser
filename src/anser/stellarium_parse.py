@@ -24,7 +24,7 @@ from anser.stellarium_fetch import fetch_index
 #   kind         "constellation" or "asterism"
 #   star_a       the edge's two ends as namespaced IDs, sorted so that
 #   star_b       star_a < star_b
-schema = pa.schema([(c, pa.string()) for c in ["sky_culture", "figure_id", "kind", "star_a", "star_b"]])
+SCHEMA = pa.schema([(c, pa.string()) for c in ["sky_culture", "figure_id", "kind", "star_a", "star_b"]])
 
 def normalize_id(raw) -> str:
     """Turn one point from a Stellarium line into a namespaced ID.
@@ -92,7 +92,7 @@ def parse_sky_culture(data:dict) -> list[dict]:
         data: The parsed JSON, e.g. ``json.loads(fetch_index().read_text())``.
 
     Returns:
-        One dict per edge, with the five keys in ``schema``.
+        One dict per edge, with the five keys in ``SCHEMA``.
 
     Raises:
         ValueError: A figure has a bad line; the message starts with its ID.
@@ -132,7 +132,7 @@ def write_figure_edges(rows:list[dict], path:Path) -> Path:
     Returns:
         ``path``.
     """
-    edges = pa.Table.from_pylist(rows, schema=schema)
+    edges = pa.Table.from_pylist(rows, schema=SCHEMA)
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_suffix(".part")
     duckdb.sql(f"""
