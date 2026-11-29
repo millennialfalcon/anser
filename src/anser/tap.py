@@ -19,7 +19,7 @@ CACHE_DIR = ROOT / "data" / "cache" / "tap"
 class TapError(Exception): 
     pass 
 
-#methods
+#functions
 def tap_query(adql:str, upload:pa.Table|None = None, url:str=URL) -> pa.Table: 
     data = {
         "REQUEST" : "doQuery", 
@@ -58,17 +58,17 @@ def cached_query(adql:str, upload:pa.Table|None=None, url:str=URL, cache_dir:Pat
     
     if upload is not None: 
         j = json.dumps(upload.to_pydict())
-        j = h.update(j.encode())
+        h.update(j.encode())
 
     key = h.hexdigest()    
     path = cache_dir / f"{key}.parquet"
 
     if not force and path.exists(): 
         return pq.read_table(path)
-    else: 
-        table = tap_query(adql, upload, url)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        partial = path.with_suffix(".part")
-        pq.write_table(table, partial)
-        partial.replace(path)
-        return table
+    
+    table = tap_query(adql, upload, url)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".part")
+    pq.write_table(table, partial)
+    partial.replace(path)
+    return table
